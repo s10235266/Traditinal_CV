@@ -15,6 +15,7 @@ Traditional computer-vision pipeline for PCB alignment and defect detection usin
 - `find_defect.py` — Single-pair HSV classification, XOR differencing, morphology, and connected-component extraction.
 - `detect_aligned.py` — End-to-end rotated PCB alignment, defect detection, box back-projection, and evaluation.
 - `run_all_tests.py` — Batch defect detection and evaluation for aligned/unrotated images under `data/images/`.
+- `demo.py` — Runnable single-sample demo using the bundled files in `examples/demo_data/`.
 - `Dockerfile` & `requirements.txt` — Python 3.11 + OpenCV runtime environment.
 
 ## Setup
@@ -41,15 +42,17 @@ data/
 └── Annotations/<category>/    # Pascal VOC XML ground-truth boxes
 ```
 
-## Example
+## Example Demo
 
-Run alignment and defect detection on a single rotated `Missing_hole` sample (`01_missing_hole_01.jpg` matched against clean template `01.JPG`):
+A ready-to-run single-sample demo is bundled in `examples/demo_data/` (`01.JPG` template, `01_missing_hole_01.jpg` rotated target, and `01_missing_hole_01.xml` annotation). Run it without needing the full dataset:
 
 ```bash
-python detect_aligned.py --category Missing_hole --limit 1 --output-root output/example
+python demo.py
 ```
 
-This generates `aligned_target.png`, `difference.png`, `aligned_detections.png`, `original_detections.png`, `detection_report.json`, and `confusion_metrics.csv` under `output/example/`.
+(Or equivalently: `python detect_aligned.py --data-root examples/demo_data --output-root output/demo`.)
+
+This generates `aligned_target.png`, `difference.png`, `aligned_detections.png`, `original_detections.png`, `detection_report.json`, and `confusion_metrics.csv` under `output/demo/`.
 
 For `01_missing_hole_01.jpg`, the pipeline finds **2,742** RANSAC alignment inliers and detects all **3** missing-hole defects (`TP=3, FP=0, FN=0` at `IoU >= 0.3`), mapped back onto the rotated board (red boxes = predicted defects, white boxes = ground truth):
 

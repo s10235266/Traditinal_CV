@@ -18,6 +18,7 @@ output/
 *.JPG
 * copy.py
 
-# Keep README example asset
+# Keep README example asset and bundled demo data
 !examples/
-!examples/*.png
+!examples/**/
+!examples/**
