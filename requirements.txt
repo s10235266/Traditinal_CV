@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+opencv-python-headless>=4.9,<5
+scipy
+scikit-image
+scikit-learn

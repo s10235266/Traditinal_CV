@@ -1,0 +1,19 @@
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.vscode/
+
+# Datasets & outputs
+data/
+output/
+
+# Root sample images & backup copies
+*.png
+*.PNG
+*.jpg
+*.JPG
+* copy.py
