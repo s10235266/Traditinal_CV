@@ -17,3 +17,7 @@ output/
 *.jpg
 *.JPG
 * copy.py
+
+# Keep README example asset
+!examples/
+!examples/*.png
